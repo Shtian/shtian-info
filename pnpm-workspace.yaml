@@ -5,8 +5,10 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@1.4.0
   vite-plus: 1.4.0
 
-# Share one content-addressed node_modules tree across all projects on this machine.
-enableGlobalVirtualStore: true
+# Off: Astro 7.5's vite-plugin-astro can't compile components outside the project
+# root ("No cached compile metadata found"), and the global virtual store puts
+# astro there. Turn it back on once withastro/astro#18840 ships.
+enableGlobalVirtualStore: false
 
 # Supply-chain hardening
 minimumReleaseAge: 1440
